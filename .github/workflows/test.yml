@@ -1,0 +1,32 @@
+name: FastAPI Pytest CI
+
+# Pipeline ini akan berjalan setiap kali ada 'push' atau 'pull request' ke branch main/master
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest # Menjalankan test di server virtual Linux (Ubuntu)
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+      # Langkah ini mengambil kodemu dari GitHub ke server virtual
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10" # Sesuaikan dengan versi Python yang kamu pakai
+
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install fastapi uvicorn pytest httpx pydantic
+
+    - name: Run Pytest
+      run: |
+        pytest test_main.py -v
+      # GitHub Actions akan mengeksekusi perintah pytest ini secara otomatis
